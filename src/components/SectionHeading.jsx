@@ -14,7 +14,7 @@ export default function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.6 }}
-      className={`mb-12 flex w-full flex-col md:mb-16 ${
+      className={`mb-10 flex w-full flex-col md:mb-12 lg:mb-14 ${
         isCenter ? "items-center text-center" : "items-start text-left"
       }`}
     >
@@ -27,12 +27,12 @@ export default function SectionHeading({
         {label}
         {isCenter && <span className="h-px w-8 bg-accent/50" />}
       </span>
-      <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+      <h2 className="max-w-4xl font-display text-2xl font-bold tracking-tight leading-tight sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">
         {title}
       </h2>
       {description && (
         <p
-          className={`mt-4 max-w-2xl text-base text-muted sm:text-lg ${
+          className={`mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base md:text-lg ${
             isCenter ? "mx-auto" : ""
           }`}
         >

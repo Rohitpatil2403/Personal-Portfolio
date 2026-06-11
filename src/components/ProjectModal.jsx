@@ -1,8 +1,60 @@
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import { GitHubIcon } from "./SocialIcons";
 
 export default function ProjectModal({ project, isOpen, onClose }) {
+  const panelRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const previousActiveElement = document.activeElement;
+    const focusableSelector =
+      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableElements = panelRef.current?.querySelectorAll(focusableSelector);
+
+      if (!focusableElements || focusableElements.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
+      if (previousActiveElement && previousActiveElement.focus) {
+        previousActiveElement.focus();
+      }
+    };
+  }, [isOpen, onClose]);
+
   if (!project) return null;
 
   return (
@@ -21,6 +73,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
           <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
 
           <motion.div
+            ref={panelRef}
             className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl glass-strong p-6 sm:rounded-2xl sm:p-8"
             initial={{ opacity: 0, y: 40, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -29,6 +82,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeButtonRef}
               onClick={onClose}
               className="absolute top-5 right-5 rounded-lg p-2 text-muted transition-colors hover:bg-white/5 hover:text-text sm:top-6 sm:right-6"
               aria-label="Close modal"

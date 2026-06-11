@@ -29,7 +29,7 @@ export default function About() {
           description="Where data meets design, and networks power innovation."
         />
 
-        <div className="grid w-full items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid w-full items-start gap-12 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] xl:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -37,11 +37,11 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className="w-full"
           >
-            <p className="text-base leading-relaxed text-muted sm:text-lg">
+            <p className="max-w-none text-base leading-relaxed text-muted sm:text-lg xl:max-w-xl">
               {personal.about}
             </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 xl:max-w-xl">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -60,10 +60,10 @@ export default function About() {
             </div>
           </motion.div>
 
-          <div className="relative w-full pl-2 sm:pl-0">
+          <div className="relative w-full pl-2 sm:pl-0 xl:justify-self-stretch">
             <div className="absolute top-0 bottom-0 left-[11px] w-px bg-gradient-to-b from-accent/50 via-accent-secondary/30 to-transparent sm:left-6" />
 
-            <div className="flex flex-col gap-8 sm:gap-10">
+            <div className="flex w-full flex-col gap-8 sm:gap-10 xl:max-w-none">
               {timeline.map((item, i) => {
                 const Icon = iconMap[item.icon];
                 return (

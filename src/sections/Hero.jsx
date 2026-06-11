@@ -35,7 +35,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-4 pt-28 pb-16 text-center sm:px-6 sm:pt-32 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-4 pt-24 pb-14 text-center sm:px-6 sm:pt-28 md:pt-32 lg:px-8 lg:pt-36 lg:pb-18 xl:pt-40">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -56,7 +56,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.8 }}
-          className="w-full font-display text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+          className="w-full font-display text-4xl font-extrabold tracking-tight leading-[0.9] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
         >
           <span className="block text-text">Rohit</span>
           <span className="block text-gradient">Patil</span>
@@ -80,7 +80,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2, duration: 0.6 }}
-          className="mx-auto mt-6 max-w-2xl px-2 text-base leading-relaxed text-muted sm:mt-8 sm:text-lg md:text-xl"
+          className="mx-auto mt-6 max-w-xl px-2 text-base leading-relaxed text-muted sm:mt-8 sm:text-lg md:text-xl"
         >
           {personal.tagline}
         </motion.p>

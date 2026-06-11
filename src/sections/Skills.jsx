@@ -34,7 +34,7 @@ export default function Skills() {
         />
 
         {/* Mobile category tabs */}
-        <div className="mb-8 flex flex-wrap justify-center gap-2 lg:hidden">
+        <div className="mb-8 flex flex-wrap justify-center gap-2 xl:hidden">
           {skillCategories.map((cat) => {
             const Icon = iconMap[cat.icon];
             const isActive = activeCategory === cat.id;
@@ -57,14 +57,14 @@ export default function Skills() {
           })}
         </div>
 
-        <div className="grid w-full items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className="grid w-full items-start gap-10 xl:grid-cols-[minmax(320px,420px)_minmax(0,1fr)] xl:items-center xl:gap-16">
           {/* Constellation — hidden on small screens */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative mx-auto hidden aspect-square w-full max-w-[340px] lg:block lg:max-w-md"
+            className="relative mx-auto hidden aspect-square w-full max-w-[340px] xl:block xl:justify-self-center xl:max-w-md"
           >
             <div className="absolute inset-0 rounded-full border border-white/5" />
             <div className="absolute inset-[15%] rounded-full border border-white/[0.03]" />
@@ -115,7 +115,7 @@ export default function Skills() {
           </motion.div>
 
           {/* Skill details panel */}
-          <div className="flex w-full flex-col justify-center">
+          <div className="flex w-full flex-col justify-center xl:max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCategory}

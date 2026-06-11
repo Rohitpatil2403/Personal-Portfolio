@@ -15,9 +15,9 @@ export default function Experience() {
           align="center"
         />
 
-        <div className="relative mx-auto w-full max-w-4xl">
+        <div className="relative mx-auto w-full max-w-6xl">
           {/* Mobile & tablet: left-aligned timeline */}
-          <div className="md:hidden">
+          <div className="xl:hidden">
             <div className="absolute top-2 bottom-2 left-[15px] w-px bg-gradient-to-b from-accent via-accent-secondary to-transparent" />
 
             <div className="flex flex-col gap-8">
@@ -28,10 +28,10 @@ export default function Experience() {
           </div>
 
           {/* Desktop: centered alternating timeline */}
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <div className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-accent via-accent-secondary to-transparent" />
 
-            <div className="flex flex-col gap-16">
+            <div className="flex flex-col gap-14 xl:gap-16">
               {experienceJourney.map((item, i) => {
                 const isLeft = i % 2 === 0;
                 const isActive = item.status === "active";

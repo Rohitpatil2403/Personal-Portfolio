@@ -63,18 +63,20 @@ export default function ParticleBackground({ density = 60 }) {
       animationId = requestAnimationFrame(draw);
     };
 
+    const handleResize = () => {
+      resize();
+      initParticles();
+    };
+
     resize();
     initParticles();
     draw();
 
-    window.addEventListener("resize", () => {
-      resize();
-      initParticles();
-    });
+    window.addEventListener("resize", handleResize);
 
     return () => {
       cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [density]);
 

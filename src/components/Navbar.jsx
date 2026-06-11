@@ -64,7 +64,7 @@ export default function Navbar() {
           <li>
             <a
               href="#contact"
-              className="ml-2 rounded-lg bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-all hover:bg-accent/20 hover:shadow-[0_0_20px_rgba(96,165,250,0.15)] xl:px-5"
+              className="rounded-lg bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-all hover:bg-accent/20 hover:shadow-[0_0_20px_rgba(96,165,250,0.15)] xl:px-5"
             >
               Get in Touch
             </a>

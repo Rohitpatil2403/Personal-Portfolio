@@ -37,7 +37,12 @@ function ProjectCard({ project, index, onOpen }) {
       onClick={() => onOpen(project)}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => e.key === "Enter" && onOpen(project)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen(project);
+        }
+      }}
       aria-label={`View details for ${project.title}`}
     >
       <div
@@ -121,7 +126,7 @@ export default function Projects() {
           description="Projects that demonstrate the intersection of AI, data intelligence, and modern engineering."
         />
 
-        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 xl:gap-8">
           {projects.map((project, i) => (
             <ProjectCard
               key={project.id}

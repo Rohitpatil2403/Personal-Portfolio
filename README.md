@@ -1,16 +1,79 @@
-# React + Vite
+# Rohit Patil Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern single-page portfolio built with React, Vite, Tailwind CSS, and Framer Motion. The site presents personal details, skills, projects, work journey, and contact information in a polished animated layout.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Animated hero section with typing text, floating elements, and particle background
+- Responsive navigation with a mobile menu
+- About section with stats and timeline highlights
+- Skills section with interactive category switching
+- Projects grid with animated cards and a modal for project details
+- Experience timeline with responsive mobile and desktop layouts
+- Contact section with social links and a styled message form
+- Scroll progress indicator and cursor glow effects
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite
+- Tailwind CSS 4
+- Framer Motion
+- Lucide React icons
+- react-intersection-observer
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/App.jsx` - App shell and section composition
+- `src/components/` - Shared UI components and effects
+- `src/sections/` - Main page sections
+- `src/data/` - Portfolio content and structured data
+- `src/hooks/` - Reusable React hooks
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ recommended
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run the development server
+
+```bash
+npm run dev
+```
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+### Lint the project
+
+```bash
+npm run lint
+```
+
+## Content Customization
+
+- Update personal details in `src/data/personal.js`
+- Update project cards in `src/data/projects.js`
+- Update skills data in `src/data/skills.js`
+- Adjust global styling in `src/index.css`
+
+## Notes
+
+- The portfolio is designed to be responsive across mobile, laptop, and desktop screens.
+- Animations are powered by Framer Motion and can be tuned section by section if needed.
